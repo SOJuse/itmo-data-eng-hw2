@@ -1,0 +1,49 @@
+=== scenario: lost 2 of 4 disks, 2026-11-23T23:40:48+03:00
+$ docker compose down -v && docker compose up -d
+ Network dz2_default Removed 
+ Container rustfs Started 
+$ uv run scripts/upload.py
+bucket hh-lake created
+put raw/it_vacancies_2024.csv 847619384 bytes in 8.9 s (95.1 MB/s)
+put 1000 json from 10000, 5500824 bytes in 13.8 s
+$ du (before)
+427245837	/data/disk1
+427245838	/data/disk2
+427245843	/data/disk3
+427245837	/data/disk4
+$ docker exec rustfs sh -c 'rm -rf /data/disk1/* /data/disk1/.rustfs.sys'
+$ docker exec rustfs sh -c 'rm -rf /data/disk2/* /data/disk2/.rustfs.sys'
+$ du (after wipe)
+0	/data/disk1
+0	/data/disk2
+427245843	/data/disk3
+427245837	/data/disk4
+$ uv run scripts/check.py
+[OK]   list: 1001 objects (0.2 s)
+[OK]   get csv: sha256 matches original (6.3 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[FAIL] put: ClientError: An error occurred (ServiceUnavailable) when calling the PutObject operation (reached max retries: 1): The service is unavailable. Please retry.
+summary: read=ok write=fail
+$ curl http://127.0.0.1:9000/health/ready
+{"degradedReasons":[],"details":{"iam":{"ready":true,"status":"connected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":true,"status":"writable"},"storage":{"missingDrives":[],"readQuorum":true,"readinessScope":"read_quorum","ready":true,"source":"local_runtime","status":"connected","unavailableDrives":[],"writeQuorum":true}},"ready":true,"service":"rustfs-endpoint","status":"ok","timestamp":"20
+$ rustfs log, last errors
+{"timestamp":"2026-11-23T20:41:33.105592063Z","level":"ERROR","duration":"2.7147ms","resp":"Response { status: 503, version: HTTP/1.1, headers: {\"content-type\": \"application/xml\", \"x-rustfs-error-cause\": \"storage_write_quorum\"}, body: Body { once: b\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><Error><Code>ServiceUnavailable</Code><Message>The service is unavailable. Please retry.</Message></Error>\", r
+{"timestamp":"2026-11-23T20:41:33.142212063Z","level":"ERROR","message":"Heal task failed","event":"heal_task_state","component":"heal","subsystem":"task","task_id":"0026a2cd-dedc-4ced-af34-859067c48c0a","heal_type":"erasure_set","state":"failed","error":"Storage error: erasure read quorum","target":"rustfs::heal::task","filename":"crates/heal/src/heal/task.rs","line_number":1285,"threadName":"rustfs-worker","threadI
+$ docker compose restart rustfs
+ Container rustfs Started 
+$ du (after restart + 30 s)
+8200	/data/disk1
+8200	/data/disk2
+427242739	/data/disk3
+427242735	/data/disk4
+$ uv run scripts/check.py
+[FAIL] list: ClientError: An error occurred (503) when calling the ListObjectsV2 operation (reached max retries: 1): Service Unavailable
+[FAIL] get csv: ClientError: An error occurred (503) when calling the GetObject operation (reached max retries: 1): Service Unavailable
+[FAIL] get json: ClientError: An error occurred (503) when calling the ListObjectsV2 operation (reached max retries: 1): Service Unavailable
+[FAIL] put: ClientError: An error occurred (503) when calling the PutObject operation (reached max retries: 1): Service Unavailable
+summary: read=fail write=fail
+$ curl http://127.0.0.1:9000/health/ready
+{"degradedReasons":["storage_and_iam_unavailable","startup_finalization_pending"],"details":{"iam":{"ready":false,"status":"disconnected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":false,"status":"unavailable"},"storage":{"missingDrives":[],"readQuorum":false,"readinessScope":"read_quorum","ready":false,"source":"local_runtime","status":"disconnected","unavailableDrives":[],"writeQuorum":fals
+$ rustfs log, format quorum
+{"timestamp":"2026-11-23T20:42:23.491559657Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":2,"candidate_groups":1,"max_votes":2,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread
+console: login page did not load

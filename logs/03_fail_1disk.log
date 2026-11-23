@@ -1,0 +1,46 @@
+=== scenario: lost 1 of 4 disks, 2026-11-23T23:34:14+03:00
+$ docker compose down -v && docker compose up -d
+ Volume dz2_disk2 Removed 
+ Container rustfs Started 
+$ uv run scripts/upload.py
+bucket hh-lake created
+put raw/it_vacancies_2024.csv 847619384 bytes in 8.9 s (95.5 MB/s)
+put 1000 json from 10000, 5500824 bytes in 13.1 s
+$ du (before)
+427246163	/data/disk1
+427246176	/data/disk2
+427246173	/data/disk3
+427246175	/data/disk4
+$ docker exec rustfs sh -c 'rm -rf /data/disk1/* /data/disk1/.rustfs.sys'
+$ du (after wipe)
+0	/data/disk1
+427246176	/data/disk2
+427246173	/data/disk3
+427246175	/data/disk4
+$ uv run scripts/check.py
+[OK]   list: 1001 objects (0.3 s)
+[OK]   get csv: sha256 matches original (8.2 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[OK]   put: put probe/1795466097.txt (0.4 s)
+summary: read=ok write=ok
+$ curl http://127.0.0.1:9000/health/ready
+{"degradedReasons":[],"details":{"iam":{"ready":true,"status":"connected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":false,"status":"unavailable"},"storage":{"missingDrives":[],"readQuorum":true,"readinessScope":"read_quorum","ready":true,"source":"local_runtime","status":"connected","unavailableDrives":[],"writeQuorum":true}},"ready":true,"service":"rustfs-endpoint","status":"ok","timestamp"
+$ rustfs log, last errors
+{"timestamp":"2026-11-23T20:34:58.132461465Z","level":"ERROR","message":"Heal storage repair failed","event":"heal_storage_repair_op","component":"heal","subsystem":"storage","operation":"heal_format","result":"failed","error":"Io error: heal format fence failed: pool metadata writes remain blocked pending fenced transaction recovery (transaction_unknown, native_heal): Io error: committed system metadata write requir
+{"timestamp":"2026-11-23T20:34:58.132510865Z","level":"ERROR","message":"Heal task failed","event":"heal_task_state","component":"heal","subsystem":"task","task_id":"9e479cf7-a4cf-4ab8-b5ac-a8320408f23a","heal_type":"erasure_set","state":"failed","error":"Storage error: Io error: heal format fence failed: pool metadata writes remain blocked pending fenced transaction recovery (transaction_unknown, native_heal): Io er
+$ docker compose restart rustfs
+ Container rustfs Started 
+$ du (after restart + 30 s)
+427241200	/data/disk1
+427247913	/data/disk2
+427247915	/data/disk3
+427247913	/data/disk4
+$ uv run scripts/check.py
+[OK]   list: 1002 objects (0.2 s)
+[OK]   get csv: sha256 matches original (7.4 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[OK]   put: put probe/1795466157.txt (0.0 s)
+summary: read=ok write=ok
+$ curl http://127.0.0.1:9000/health/ready
+{"degradedReasons":[],"details":{"iam":{"ready":true,"status":"connected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":true,"status":"writable"},"storage":{"missingDrives":[],"readQuorum":true,"readinessScope":"read_quorum","ready":true,"source":"local_runtime","status":"connected","unavailableDrives":[],"writeQuorum":true}},"ready":true,"service":"rustfs-endpoint","status":"ok","timestamp":"20
+$ rustfs log, format quorum
