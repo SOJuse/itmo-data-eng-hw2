@@ -6,6 +6,16 @@
 
 ## Запуск
 
+Всё одним прогоном (журналы в `logs/`, скриншоты в `report/img/`):
+
+```bash
+DATA_DIR=data bash scripts/run_all.sh
+```
+
+Внимание: `run_all.sh` и `fail.sh` начинают с `docker compose down -v` - тома RustFS и все данные в них удаляются
+
+По шагам
+
 ```bash
 docker compose up -d                        # RustFS 1.0.6, 4 папки-диска, S3 :9000, консоль :9001
 DATA_DIR=data uv run scripts/download_data.py   # CSV вакансий и hh.zip с Google Drive в data/
@@ -24,4 +34,4 @@ bash scripts/fail.sh 1                      # сценарии отказа: 1, 
 - `logs/01_upload.log` - загрузка
 - `logs/02_layout.log` - размеры дисков, xl.meta, шарды
 - `logs/03_fail_1disk.log`, `logs/04_fail_2disks.log`, `logs/05_fail_3disks.log` - отказы
-- `report/img/` - скриншоты консоли RustFS
+- `report/img/` - скриншоты консоли RustFS (`crop_*`) и вывода check.py в сценариях отказа (`term_fail*`), всё из одного прогона
