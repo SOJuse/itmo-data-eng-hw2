@@ -1,16 +1,16 @@
-=== scenario: lost 3 of 4 disks, 2026-11-23T23:42:59+03:00
+=== scenario: lost 3 of 4 disks, 2026-11-24T01:37:27+03:00
 $ docker compose down -v && docker compose up -d
  Network dz2_default Removed 
  Container rustfs Started 
 $ uv run scripts/upload.py
 bucket hh-lake created
-put raw/it_vacancies_2024.csv 847619384 bytes in 7.0 s (120.2 MB/s)
-put 1000 json from 10000, 5500824 bytes in 10.4 s
+put raw/it_vacancies_2024.csv 847619384 bytes in 6.7 s (126.8 MB/s)
+put 1000 json from 10000, 5500824 bytes in 10.8 s
 $ du (before)
-427246040	/data/disk1
-427246033	/data/disk2
-427246040	/data/disk3
-427246034	/data/disk4
+427246078	/data/disk1
+427246079	/data/disk2
+427246080	/data/disk3
+427246080	/data/disk4
 $ docker exec rustfs sh -c 'rm -rf /data/disk1/* /data/disk1/.rustfs.sys'
 $ docker exec rustfs sh -c 'rm -rf /data/disk2/* /data/disk2/.rustfs.sys'
 $ docker exec rustfs sh -c 'rm -rf /data/disk3/* /data/disk3/.rustfs.sys'
@@ -18,8 +18,8 @@ $ du (after wipe)
 0	/data/disk1
 0	/data/disk2
 0	/data/disk3
-427246034	/data/disk4
-$ uv run scripts/check.py
+427246080	/data/disk4
+$ uv run scripts/check.py   # lost 3 of 4 disks, wiped, 01:37:57
 [FAIL] list: ClientError: An error occurred (ServiceUnavailable) when calling the ListObjectsV2 operation (reached max retries: 1): The service is unavailable. Please retry.
 [FAIL] get csv: ClientError: An error occurred (SlowDownRead) when calling the GetObject operation (reached max retries: 1): Resource requested is unreadable, please reduce your request rate
 [FAIL] get json: ClientError: An error occurred (ServiceUnavailable) when calling the ListObjectsV2 operation (reached max retries: 1): The service is unavailable. Please retry.
@@ -27,17 +27,19 @@ $ uv run scripts/check.py
 summary: read=fail write=fail
 $ curl http://127.0.0.1:9000/health/ready
 {"degradedReasons":[],"details":{"iam":{"ready":true,"status":"connected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":true,"status":"writable"},"storage":{"missingDrives":[],"readQuorum":true,"readinessScope":"read_quorum","ready":true,"source":"local_runtime","status":"connected","unavailableDrives":[],"writeQuorum":true}},"ready":true,"service":"rustfs-endpoint","status":"ok","timestamp":"20
-$ rustfs log, last errors
-{"timestamp":"2026-11-23T20:43:31.155893632Z","level":"ERROR","message":"Set disk write quorum unavailable","event":"set_disk_write","component":"ecstore","subsystem":"set_disk","bucket":"hh-lake","object":"probe/1795466611.txt","write_quorum":3,"available_writers":1,"state":"write_quorum_unavailable","error":"[Some(DiskNotFound), Some(DiskNotFound), None, Some(DiskNotFound)]","target":"rustfs_ecstore::set_disk::ops:
-{"timestamp":"2026-11-23T20:43:31.156337832Z","level":"ERROR","duration":"2.1425ms","resp":"Response { status: 503, version: HTTP/1.1, headers: {\"content-type\": \"application/xml\", \"x-rustfs-error-cause\": \"storage_write_quorum\"}, body: Body { once: b\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?><Error><Code>ServiceUnavailable</Code><Message>The service is unavailable. Please retry.</Message></Error>\", r
+$ docker exec rustfs grep -E 'write quorum|read quorum|Heal task failed|format quorum' /logs/rustfs.log | tail -4
+{"timestamp":"2026-11-23T22:37:59.144047928Z","level":"ERROR","message":"list_path worker failed","component":"store","stage":"worker_error","bucket":"hh-lake","prefix":"raw/json/","base_dir":"raw/json/","limit":2,"marker":"","error":"erasure read quorum","target":"rustfs_ecstore::store::list_objects","filename":"crates/ecstore/src/store/list_objects.rs","line_number":336,"threadName":"rustfs-worker","threadId":"Thre
+{"timestamp":"2026-11-23T22:37:59.147954328Z","level":"ERROR","message":"Set disk write quorum unavailable","event":"set_disk_write","component":"ecstore","subsystem":"set_disk","bucket":"hh-lake","object":"probe/1795473479.txt","write_quorum":3,"available_writers":1,"state":"write_quorum_unavailable","error":"[None, Some(DiskNotFound), Some(DiskNotFound), Some(DiskNotFound)]","target":"rustfs_ecstore::set_disk::ops:
+{"timestamp":"2026-11-23T22:37:59.187333228Z","level":"ERROR","message":"Set disk write quorum unavailable","event":"set_disk_write","component":"ecstore","subsystem":"set_disk","bucket":"hh-lake","object":"probe/1795473479.txt","write_quorum":3,"available_writers":1,"state":"write_quorum_unavailable","error":"[None, Some(DiskNotFound), Some(DiskNotFound), Some(DiskNotFound)]","target":"rustfs_ecstore::set_disk::ops:
+{"timestamp":"2026-11-23T22:38:00.470107727Z","level":"ERROR","message":"Set disk write quorum unavailable","event":"set_disk_write","component":"ecstore","subsystem":"set_disk","bucket":".rustfs.sys","object":"buckets/.usage.observed.json","write_quorum":3,"available_writers":1,"state":"write_quorum_unavailable","error":"[None, Some(DiskNotFound), Some(DiskNotFound), Some(DiskNotFound)]","target":"rustfs_ecstore::se
 $ docker compose restart rustfs
  Container rustfs Started 
 $ du (after restart + 30 s)
 0	/data/disk1
 0	/data/disk2
 0	/data/disk3
-427242922	/data/disk4
-$ uv run scripts/check.py
+427242961	/data/disk4
+$ uv run scripts/check.py   # lost 3 of 4 disks, restart, 01:38:34
 [FAIL] list: ClientError: An error occurred (503) when calling the ListObjectsV2 operation (reached max retries: 1): Service Unavailable
 [FAIL] get csv: ClientError: An error occurred (503) when calling the GetObject operation (reached max retries: 1): Service Unavailable
 [FAIL] get json: ClientError: An error occurred (503) when calling the ListObjectsV2 operation (reached max retries: 1): Service Unavailable
@@ -45,6 +47,8 @@ $ uv run scripts/check.py
 summary: read=fail write=fail
 $ curl http://127.0.0.1:9000/health/ready
 {"degradedReasons":["storage_and_iam_unavailable","startup_finalization_pending"],"details":{"iam":{"ready":false,"status":"disconnected"},"lock":{"ready":true,"status":"connected"},"poolMetadata":{"ready":false,"status":"unavailable"},"storage":{"missingDrives":[],"readQuorum":false,"readinessScope":"read_quorum","ready":false,"source":"local_runtime","status":"disconnected","unavailableDrives":[],"writeQuorum":fals
-$ rustfs log, format quorum
-{"timestamp":"2026-11-23T20:44:21.614142531Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":1,"candidate_groups":1,"max_votes":1,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread
-console: login page did not load
+$ docker exec rustfs grep -E 'write quorum|read quorum|Heal task failed|format quorum' /logs/rustfs.log | tail -4
+{"timestamp":"2026-11-23T22:38:06.169654525Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":1,"candidate_groups":1,"max_votes":1,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread
+{"timestamp":"2026-11-23T22:38:10.171088722Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":1,"candidate_groups":1,"max_votes":1,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread
+{"timestamp":"2026-11-23T22:38:18.172563321Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":1,"candidate_groups":1,"max_votes":1,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread
+{"timestamp":"2026-11-23T22:38:34.174101376Z","level":"WARN","message":"storage format quorum not reached","event":"format_quorum_failed","component":"ecstore","subsystem":"store_init","state":"rejected","formats_total":4,"formats_present":1,"candidate_groups":1,"max_votes":1,"required_votes":3,"target":"rustfs_ecstore::store::init_format","filename":"crates/ecstore/src/store/init_format.rs","line_number":724,"thread

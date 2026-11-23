@@ -1,8 +1,11 @@
 $ date -Iseconds
-2026-11-23T23:24:37+03:00
+2026-11-24T01:32:25+03:00
+$ docker compose down -v && docker compose up -d
+ Network dz2_default Removed 
+ Container rustfs Started 
 $ docker compose ps
 NAME      IMAGE                 COMMAND                  SERVICE   CREATED         STATUS         PORTS
-rustfs    rustfs/rustfs:1.0.6   "/etc/rustfs/entrypo…"   rustfs    2 minutes ago   Up 3 seconds   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
+rustfs    rustfs/rustfs:1.0.6   "/etc/rustfs/entrypo…"   rustfs    5 seconds ago   Up 4 seconds   0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp
 $ docker volume ls --filter name=dz2
 DRIVER    VOLUME NAME
 local     dz2_disk1
@@ -14,5 +17,5 @@ it_vacancies_2024.csv 847619384 bytes sha256=303db922b541e4440906f5a7e8be32fb55e
 hh.zip 23887806 bytes sha256=c45f6ad4ad3c6ec65f3a823e33bd04da1c7f2d264a1f22d14b4206730a3381b3
 $ uv run scripts/upload.py
 bucket hh-lake created
-put raw/it_vacancies_2024.csv 847619384 bytes in 5.8 s (146.7 MB/s)
-put 1000 json from 10000, 5500824 bytes in 9.8 s
+put raw/it_vacancies_2024.csv 847619384 bytes in 6.9 s (123.2 MB/s)
+put 1000 json from 10000, 5500824 bytes in 11.2 s

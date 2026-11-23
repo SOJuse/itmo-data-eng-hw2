@@ -1,133 +1,143 @@
 $ date -Iseconds
-2026-11-23T23:26:30+03:00
+2026-11-24T01:32:57+03:00
 $ bash scripts/du.sh
 == du по дискам
-427247020	/data/disk1
-427247031	/data/disk2
-427247042	/data/disk3
-427247040	/data/disk4
+427245934	/data/disk1
+427245930	/data/disk2
+427245919	/data/disk3
+427245917	/data/disk4
 == только бакет hh-lake
-427229818	/data/disk1/hh-lake
-427229822	/data/disk2/hh-lake
-427229829	/data/disk3/hh-lake
-427229825	/data/disk4/hh-lake
+427229233	/data/disk1/hh-lake
+427229231	/data/disk2/hh-lake
+427229227	/data/disk3/hh-lake
+427229228	/data/disk4/hh-lake
 == файлы объекта raw/it_vacancies_2024.csv
 -- /data/disk1
-835 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/.mpu-source-retirement
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12.meta
-21157820 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8.meta
-33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9
-142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9.meta
-4243 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/xl.meta
+850 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/.mpu-source-retirement
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12.meta
+21157820 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8.meta
+33556480 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9
+142 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9.meta
+4263 /data/disk1/hh-lake/raw/it_vacancies_2024.csv/xl.meta
 -- /data/disk2
-839 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/.mpu-source-retirement
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12.meta
-21157820 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8.meta
-33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9
-142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9.meta
-4243 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/xl.meta
+848 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/.mpu-source-retirement
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12.meta
+21157820 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8.meta
+33556480 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9
+142 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9.meta
+4263 /data/disk2/hh-lake/raw/it_vacancies_2024.csv/xl.meta
 -- /data/disk3
-846 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/.mpu-source-retirement
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12.meta
-21157820 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8.meta
-33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9
-142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9.meta
-4243 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/xl.meta
+844 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/.mpu-source-retirement
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12.meta
+21157820 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8.meta
+33556480 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9
+142 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9.meta
+4263 /data/disk3/hh-lake/raw/it_vacancies_2024.csv/xl.meta
 -- /data/disk4
-842 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/.mpu-source-retirement
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.10.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.11.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.12.meta
-21157820 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.2.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.3.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.4.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.5.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.6.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.7.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.8.meta
-33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9
-142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.9.meta
-4243 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/xl.meta
+845 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/.mpu-source-retirement
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.1.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.10.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.11.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.12.meta
+21157820 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.13.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.2.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.3.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.4.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.5.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.6.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.7.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.8.meta
+33556480 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9
+142 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/f1907015-326f-4459-9a8a-473cfc4f326b/part.9.meta
+4263 /data/disk4/hh-lake/raw/it_vacancies_2024.csv/xl.meta
+== JSON raw/json/100087922.json (4726 байт): файлы на каждом диске
+2999 /data/disk1/hh-lake/raw/json/100087922.json/xl.meta
+2999 /data/disk2/hh-lake/raw/json/100087922.json/xl.meta
+2999 /data/disk3/hh-lake/raw/json/100087922.json/xl.meta
+2999 /data/disk4/hh-lake/raw/json/100087922.json/xl.meta
+== все 1000 JSON: файлов part.* нет, только xl.meta
+/data/disk1: xl.meta 1000, part.* 0, du 3386694
+/data/disk2: xl.meta 1000, part.* 0, du 3386694
+/data/disk3: xl.meta 1000, part.* 0, du 3386694
+/data/disk4: xl.meta 1000, part.* 0, du 3386694
 $ uv run scripts/xlmeta.py
 disk1: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 1, 'EcDist': [1, 2, 3, 4], 'PartNums': '1..13', 'PartSizes': '13 parts, first 67108864, last 42313016', 'Size': 847619384}
 disk2: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 2, 'EcDist': [1, 2, 3, 4], 'PartNums': '1..13', 'PartSizes': '13 parts, first 67108864, last 42313016', 'Size': 847619384}
@@ -139,17 +149,18 @@ disk2: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 4, 'EcDi
 disk3: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 1, 'EcDist': [3, 4, 1, 2], 'PartNums': '1..1', 'PartSizes': '1 parts, first 4726, last 4726', 'Size': 4726}
 disk4: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 2, 'EcDist': [3, 4, 1, 2], 'PartNums': '1..1', 'PartSizes': '1 parts, first 4726, last 4726', 'Size': 4726}
 $ uv run scripts/shards.py
-disk1 2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1: hash 2359f1e21e9e99f7..., shard starts b'source,vacancy_id,status'
-disk2 2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1: hash 3f79d9cd4f1e3ab3..., shard starts b'\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xb5, \xd0\x98\xd0\xa2); \xd0\x9e\xd0\xbf\xd1\x8b'
-disk3 2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1: hash 4bf15f14f5b30878..., shard starts b"\xe2\x0e\x80+\xcc\x12\x15'\xd4\xfd\xe3\x0f\x886\xb8\xe9\xda4(\xbd\x1e\xff \x9e"
-disk4 2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1: hash d34f6e458b4b7cf9..., shard starts b'$\xb0t\x89\x15\xa7\x87\x81\x00\xb2\xa2\xb1s\x9fE\xa9\x858\x8bW\xaf4\x84f'
-original[0:512K] == disk1 shard: True
-original[512K:1M] == disk2 shard: True
-disk3 shard is copy of data: False
-disk4 shard is copy of data: False
+EcM=2, EcN=2, EcBSize=1048576, шард 524288 байт, EcIndex по дискам {1: 1, 2: 2, 3: 3, 4: 4}
+disk1 EcIndex 1 (data) f1907015-326f-4459-9a8a-473cfc4f326b/part.1: hash 2359f1e21e9e99f7..., starts b'source,vacancy_id,status'
+disk2 EcIndex 2 (data) f1907015-326f-4459-9a8a-473cfc4f326b/part.1: hash 3f79d9cd4f1e3ab3..., starts b'\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xb5, \xd0\x98\xd0\xa2); \xd0\x9e\xd0\xbf\xd1\x8b'
+disk3 EcIndex 3 (parity) f1907015-326f-4459-9a8a-473cfc4f326b/part.1: hash 4bf15f14f5b30878..., starts b"\xe2\x0e\x80+\xcc\x12\x15'\xd4\xfd\xe3\x0f\x886\xb8\xe9\xda4(\xbd\x1e\xff \x9e"
+disk4 EcIndex 4 (parity) f1907015-326f-4459-9a8a-473cfc4f326b/part.1: hash d34f6e458b4b7cf9..., starts b'$\xb0t\x89\x15\xa7\x87\x81\x00\xb2\xa2\xb1s\x9fE\xa9\x858\x8bW\xaf4\x84f'
+original[0:524288] == shard EcIndex 1: True
+original[524288:1048576] == shard EcIndex 2: True
+shard EcIndex 3 is copy of a data shard: False
+shard EcIndex 4 is copy of a data shard: False
 $ uv run scripts/check.py
-[OK]   list: 1002 objects (0.2 s)
-[OK]   get csv: sha256 matches original (5.6 s)
+[OK]   list: 1001 objects (0.2 s)
+[OK]   get csv: sha256 matches original (6.0 s)
 [OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
-[OK]   put: put probe/1795465602.txt (0.0 s)
+[OK]   put: put probe/1795473190.txt (0.0 s)
 summary: read=ok write=ok
