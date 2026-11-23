@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ДЗ2 Ларкин</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #111; }
+  h1 { font-size: 16pt; margin: 0 0 4px; }
+  h2 { font-size: 13pt; margin: 18px 0 6px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; }
+  p { margin: 3px 0; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8pt; background: #f4f4f4;
+        border: 1px solid #ddd; padding: 6px 8px; white-space: pre-wrap; word-break: break-all; margin: 4px 0 8px; }
+  table { border-collapse: collapse; margin: 4px 0 8px; font-size: 9.5pt; }
+  th, td { border: 1px solid #aaa; padding: 2px 6px; text-align: left; vertical-align: top; }
+  th { background: #eee; }
+  td.n { text-align: right; }
+  img { max-width: 100%; border: 1px solid #ccc; margin: 4px 0; }
+  .cap { font-size: 9pt; color: #444; margin-bottom: 8px; }
+  .meta { color: #444; font-size: 9.5pt; }
+  .pb { page-break-before: always; }
+  ul { margin: 2px 0 6px 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>ДЗ2 - объектное хранилище RustFS и Erasure Coding</h1>
+<p class="meta">Ларкин Григорий, ИИИ-3-ИнжДан-1-5, вариант 8 (Frontend)<br>
+Запуски 23.11.2026, Windows 11 + Docker Desktop 29.9.3, RustFS 1.0.6, i5-10600KF, 16 ГБ RAM<br>
+Репозиторий: compose.yaml, scripts/, logs/ (все выводы ниже взяты оттуда)</p>
+
+<h2>1. Развёртывание</h2>
+<p>Один узел RustFS с 4 папками-дисками <code>/data/disk1..4</code>, каждая - отдельный Docker-том</p>
+<pre>RUSTFS_VOLUMES: /data/disk{1...4}
+RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
+volumes: disk1:/data/disk1, disk2:/data/disk2, disk3:/data/disk3, disk4:/data/disk4</pre>
+<p>Две проблемы при запуске</p>
+<ul>
+<li>RustFS отказался стартовать: <code>local erasure endpoints must use distinct physical disks</code> - все папки на одном SSD, для учебного стенда проверку отключил флагом</li>
+<li>с папками Windows (bind mount через 9p) multipart-загрузка падала на <code>reliable_rename failed ... No such file or directory</code>, перешёл на именованные тома (ext4 внутри VM Docker)</li>
+</ul>
+<pre>$ docker compose ps
+NAME      IMAGE                 COMMAND                  SERVICE   CREATED         STATUS         PORTS
+rustfs    rustfs/rustfs:1.0.6   "/etc/rustfs/entrypo…"   rustfs    4 minutes ago   Up 4 minutes   0.0.0.0:9000-9001->9000-9001/tcp
+$ docker volume ls --filter name=dz2
+local     dz2_disk1
+local     dz2_disk2
+local     dz2_disk3
+local     dz2_disk4</pre>
+<img src="img/crop_status.png" style="width: 55%">
+<p class="cap">Консоль RustFS: 1 сервер, 4 диска online, Backend Erasure, Standard Storage Parity 2</p>
+
+<h2>2. Загрузка данных</h2>
+<p>Бакет <code>hh-lake</code>, датасет <code>it_vacancies_2024.csv</code> (229 388 вакансий) одним объектом через multipart по 64 МиБ и 1000 случайных JSON из <code>hh.zip</code> (10 000 файлов, seed 466471)</p>
+<pre>$ uv run scripts/download_data.py
+it_vacancies_2024.csv 847619384 bytes sha256=303db922b541e4440906f5a7e8be32fb55e8808f950ffddb8c272f1548212a65
+hh.zip 23887806 bytes sha256=c45f6ad4ad3c6ec65f3a823e33bd04da1c7f2d264a1f22d14b4206730a3381b3
+$ uv run scripts/upload.py
+bucket hh-lake created
+put raw/it_vacancies_2024.csv 847619384 bytes in 5.8 s (146.7 MB/s)
+put 1000 json from 10000, 5500824 bytes in 9.8 s
+$ uv run scripts/check.py
+[OK]   list: 1002 objects (0.2 s)
+[OK]   get csv: sha256 matches original (5.6 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[OK]   put: put probe/1795465602.txt (0.0 s)
+summary: read=ok write=ok</pre>
+<img src="img/crop_raw.png" style="width: 75%">
+<p class="cap">hh-lake/raw: CSV 808.4 MiB (= 847 619 384 байт) и папка json/</p>
+
+<h2 class="pb">3. Размеры папок-дисков</h2>
+<pre>$ bash scripts/du.sh
+== du по дискам
+427247020	/data/disk1
+427247031	/data/disk2
+427247042	/data/disk3
+427247040	/data/disk4
+== только бакет hh-lake
+427229818	/data/disk1/hh-lake
+427229822	/data/disk2/hh-lake
+427229829	/data/disk3/hh-lake
+427229825	/data/disk4/hh-lake
+== файлы объекта raw/it_vacancies_2024.csv (disk1, остальные диски такие же по размеру)
+33556480 .../2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.1      (part.1 ... part.12 одинаковые)
+21157820 .../2b1dbe53-9c57-4c9e-b6fa-bf25dd4716a8/part.13
+     142 .../part.N.meta, 835 .../.mpu-source-retirement
+    4243 .../raw/it_vacancies_2024.csv/xl.meta</pre>
+<table>
+<tr><th>что</th><th>байт</th></tr>
+<tr><td>логический объём (CSV + 1000 JSON)</td><td class="n">847 619 384 + 5 500 824 = 853 120 208</td></tr>
+<tr><td>сумма 4 папок-дисков</td><td class="n">1 708 988 133</td></tr>
+<tr><td>фактическая избыточность</td><td class="n">1 708 988 133 / 853 120 208 = 2.003</td></tr>
+<tr><td>на каждом диске</td><td class="n">≈ половина объёма данных, диски равны с точностью до 22 байт</td></tr>
+</table>
+
+<h2>4. Как файл делится на data и parity</h2>
+<p>Параметры кодирования прочитал из <code>xl.meta</code> объекта на каждом диске (msgpack)</p>
+<pre>$ uv run scripts/xlmeta.py
+disk1: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 1, 'EcDist': [1, 2, 3, 4], 'PartNums': '1..13', 'PartSizes': '13 parts, first 67108864, last 42313016', 'Size': 847619384}
+disk2: {... 'EcIndex': 2 ...}
+disk3: {... 'EcIndex': 3 ...}
+disk4: {... 'EcIndex': 4 ...}
+$ uv run scripts/xlmeta.py hh-lake/raw/json/100087922.json
+disk1: {'EcAlgo': 1, 'EcM': 2, 'EcN': 2, 'EcBSize': 1048576, 'EcIndex': 3, 'EcDist': [3, 4, 1, 2], ... 'Size': 4726}
+disk2: {... 'EcIndex': 4 ...}   disk3: {... 'EcIndex': 1 ...}   disk4: {... 'EcIndex': 2 ...}</pre>
+<p>EcM = 2 фрагмента данных, EcN = 2 фрагмента чётности (Reed-Solomon), схема EC 2+2 на 4 диска</p>
+<p>EcIndex 1-2 - данные, 3-4 - чётность<br>У CSV данные на disk1, disk2, у JSON распределение сдвинуто (EcDist 3,4,1,2) и данные на disk3, disk4 - так нагрузка размазывается по дискам</p>
+<h3>Разбиение CSV</h3>
+<ul>
+<li>multipart: 13 частей, 12 × 67 108 864 + 42 313 016 = 847 619 384</li>
+<li>каждая часть режется на блоки EcBSize = 1 МиБ, блок - на 2 шарда данных по 512 КиБ, из них считаются 2 шарда чётности по 512 КиБ</li>
+<li>перед каждым шардом 32 байта хэша (bitrot-защита HighwayHash)</li>
+<li>part.1 на одном диске = 64 блока × (524 288 + 32) = 33 556 480 байт - совпадает с du</li>
+<li>part.13: 42 313 016 = 40 × 1 048 576 + 369 976, последний шард 369 976 / 2 = 184 988, итого 40 × 524 320 + 184 988 + 32 = 21 157 820 - совпадает</li>
+<li>CSV на одном диске: 12 × 33 556 480 + 21 157 820 = 423 835 580 = 847 619 384 / 2 + 809 блоков × 32 байта хэша</li>
+</ul>
+<p>Проверил побайтно: шард disk1 = первые 512 КиБ CSV, шард disk2 = следующие 512 КиБ, шарды disk3/disk4 не совпадают ни с одним из них - это чётность</p>
+<pre>$ uv run scripts/shards.py
+disk1 2b1dbe53-.../part.1: hash 2359f1e21e9e99f7..., shard starts b'source,vacancy_id,status'
+disk2 2b1dbe53-.../part.1: hash 3f79d9cd4f1e3ab3..., shard starts b'\xb5\xd1\x81\xd0\xba\xd0\xbe\xd0\xb5, \xd0\x98\xd0\xa2); ...'
+disk3 2b1dbe53-.../part.1: hash 4bf15f14f5b30878..., shard starts b"\xe2\x0e\x80+\xcc\x12\x15'\xd4\xfd..."
+disk4 2b1dbe53-.../part.1: hash d34f6e458b4b7cf9..., shard starts b'$\xb0t\x89\x15\xa7\x87\x81\x00\xb2...'
+original[0:512K] == disk1 shard: True
+original[512K:1M] == disk2 shard: True
+disk3 shard is copy of data: False
+disk4 shard is copy of data: False</pre>
+<h3>Маленькие JSON</h3>
+<p>У JSON (в среднем 5.5 КБ) нет part-файлов - шард лежит прямо внутри <code>xl.meta</code> (2 999 байт на диск у файла 4 726 байт)<br>На диск JSON занимают ≈ 3.39 МБ вместо 5.50 / 2 = 2.75 МБ, накладные расходы на метаданные ≈ 23 %, у большого CSV - 0.006 %</p>
+<p>Отсюда коэффициент избыточности: (EcM + EcN) / EcM = 4 / 2 = 2, измерено 2.003</p>
+
+<h2 class="pb">5. Сценарии отказа</h2>
+<p>Каждый сценарий с чистого кластера: <code>docker compose down -v</code>, подъём, загрузка, затем на работающем сервере стираю N папок-дисков целиком (данные и <code>.rustfs.sys</code> с format.json) - как вынутый и заменённый пустым диск<br>После этого <code>check.py</code>: список, чтение всего CSV со сверкой sha256, чтение JSON, запись нового объекта<br>Потом рестарт контейнера и та же проверка<br>Скрипт <code>scripts/fail.sh N</code></p>
+
+<h3>5.1. Потеря 1 папки из 4 (logs/03_fail_1disk.log)</h3>
+<pre>$ docker exec rustfs sh -c 'rm -rf /data/disk1/* /data/disk1/.rustfs.sys'
+$ du (after wipe)
+0	/data/disk1
+427246176	/data/disk2
+427246173	/data/disk3
+427246175	/data/disk4
+$ uv run scripts/check.py
+[OK]   list: 1001 objects (0.3 s)
+[OK]   get csv: sha256 matches original (8.2 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[OK]   put: put probe/1795466097.txt (0.4 s)
+summary: read=ok write=ok
+$ docker compose restart rustfs
+$ du (after restart + 30 s)
+427241200	/data/disk1
+427247913	/data/disk2
+427247915	/data/disk3
+427247913	/data/disk4
+$ uv run scripts/check.py
+[OK]   get csv: sha256 matches original (7.4 s)
+summary: read=ok write=ok</pre>
+<p>Чтение и запись работают<br>Для чтения достаточно любых 2 шардов из 4, для записи нужно 3 диска - есть 3<br>Пока диск пустой, CSV собирается с участием чётности (8.2 с против 5.6 с у целого кластера)<br>После рестарта RustFS сам отформатировал пустой диск и восстановил на него шарды: disk1 снова 427 МБ</p>
+<img src="img/crop_fail1_raw.png" style="width: 70%">
+<p class="cap">Консоль сразу после стирания disk1 - объекты на месте</p>
+
+<h3>5.2. Потеря половины папок, 2 из 4 (logs/04_fail_2disks.log)</h3>
+<pre>$ du (after wipe)
+0	/data/disk1
+0	/data/disk2
+427245843	/data/disk3
+427245837	/data/disk4
+$ uv run scripts/check.py
+[OK]   list: 1001 objects (0.2 s)
+[OK]   get csv: sha256 matches original (6.3 s)
+[OK]   get json: raw/json/100087922.json 4726 bytes (0.0 s)
+[FAIL] put: ClientError: An error occurred (ServiceUnavailable) when calling the PutObject operation: The service is unavailable. Please retry.
+summary: read=ok write=fail
+$ rustfs log
+"message":"Set disk write quorum unavailable", "write_quorum":3, "available_writers":2
+"x-rustfs-error-cause": "storage_write_quorum"
+$ docker compose restart rustfs
+$ du (after restart + 30 s)
+8200	/data/disk1
+8200	/data/disk2
+427242739	/data/disk3
+427242735	/data/disk4
+$ uv run scripts/check.py
+[FAIL] list: ... (503) ... Service Unavailable
+[FAIL] get csv: ... (503) ... Service Unavailable
+summary: read=fail write=fail
+$ rustfs log, format quorum
+"message":"storage format quorum not reached", "formats_total":4, "formats_present":2, "required_votes":3</pre>
+<p>На работающем сервере данные читаются: осталось ровно k = 2 шарда, CSV совпал по sha256<br>Запись отклонена: кворум записи 3 (k + 1), иначе две половины кластера могли бы принять разные версии объекта<br>После рестарта сервер не собирает набор дисков: нужно 3 из 4 format.json, есть 2, отвечает 503 на всё - данные на disk3/disk4 целы, но без замены дисков недоступны<br>Итог: 50 % - граница, чтение есть только у уже запущенного сервера</p>
+
+<h3>5.3. Потеря половины плюс одной, 3 из 4 (logs/05_fail_3disks.log)</h3>
+<pre>$ du (after wipe)
+0	/data/disk1
+0	/data/disk2
+0	/data/disk3
+427246034	/data/disk4
+$ uv run scripts/check.py
+[FAIL] list: ClientError: An error occurred (ServiceUnavailable) when calling the ListObjectsV2 operation
+[FAIL] get csv: ClientError: An error occurred (SlowDownRead) when calling the GetObject operation: Resource requested is unreadable, please reduce your request rate
+[FAIL] get json: ClientError: An error occurred (ServiceUnavailable) when calling the ListObjectsV2 operation
+[FAIL] put: ClientError: An error occurred (ServiceUnavailable) when calling the PutObject operation
+summary: read=fail write=fail
+$ rustfs log
+"message":"Set disk write quorum unavailable", "write_quorum":3, "available_writers":1
+$ docker compose restart rustfs
+$ uv run scripts/check.py
+summary: read=fail write=fail
+"message":"storage format quorum not reached", "formats_total":4, "formats_present":1, "required_votes":3</pre>
+<p>Остался 1 шард из 4, а для восстановления нужно 2 - данные не читаются, ни сразу, ни после рестарта<br>Восстановить их уже нечем, только из бэкапа</p>
+<img src="img/crop_fail2_login.png" style="width: 40%">
+<p class="cap">При 2 и 3 стёртых дисках консоль не пускает дальше формы входа, проверки шли через S3 API</p>
+
+<h2>6. Стоимость: Erasure Coding против трёх копий</h2>
+<p>Формулы</p>
+<pre>коэффициент избыточности: 3 копии -> r = 3,   EC k+m -> r = (k + m) / k
+сырой объём:  V_raw = V * r
+стоимость:    C = V_raw * p,  p = 2.25 ₽ за ГБ сырого объёма (допущение: HDD 16 ТБ ≈ 36 000 ₽, без серверов и питания)
+1 ТБ = 1000 ГБ</pre>
+<table>
+<tr><th>схема</th><th>r</th><th>переживает потерю</th><th>25 ГБ: сырой / ₽</th><th>50 ТБ: сырой / ₽</th></tr>
+<tr><td>3 копии (HDFS по умолчанию)</td><td class="n">3.00</td><td>2 дисков</td><td class="n">75 ГБ / 169</td><td class="n">150 ТБ / 337 500</td></tr>
+<tr><td>EC 2+2 (мой стенд)</td><td class="n">2.00</td><td>2 дисков на чтение, 1 на запись</td><td class="n">50 ГБ / 113</td><td class="n">100 ТБ / 225 000</td></tr>
+<tr><td>EC 8+4 (12 дисков)</td><td class="n">1.50</td><td>4 дисков</td><td class="n">37.5 ГБ / 84</td><td class="n">75 ТБ / 168 750</td></tr>
+<tr><td>EC 12+4 (16 дисков)</td><td class="n">1.33</td><td>4 дисков</td><td class="n">33.3 ГБ / 75</td><td class="n">66.7 ТБ / 150 000</td></tr>
+</table>
+<p>Пример расчёта: 50 ТБ × 3 = 150 ТБ = 150 000 ГБ × 2.25 = 337 500 ₽; EC 8+4: 50 × 12 / 8 = 75 ТБ × 2.25 = 168 750 ₽, экономия 168 750 ₽ и 75 ТБ дисков при большей устойчивости (4 диска против 2)</p>
+<p>Проверка на своих числах: EC 2+2 дал 1 708 988 133 / 853 120 208 = 2.003, теоретически 2.000, разница - хэши шардов и xl.meta</p>
+<p>В штуках дисков по 16 ТБ при заполнении не больше 80 %: 3 копии - 150 / 12.8 = 12 дисков, EC 8+4 - 75 / 12.8 = 6, но полоса требует минимум 12 дисков, значит 12 дисков по 8 ТБ</p>
+
+<h2>7. Какое хранилище под задачу</h2>
+<p>25 ГБ: разница между схемами 84-169 ₽, деньги не решают<br>Хватает одного сервера с RustFS или даже обычной файловой системы, кластер ради 25 ГБ - лишняя сложность</p>
+<p>50 ТБ датасетов вакансий (hh-lake, пишем раз, читаем много раз аналитикой через S3 из DuckDB/Spark): объектное хранилище с EC 8+4 на нескольких узлах</p>
+<ul>
+<li>на дисках в 2 раза меньше, чем у трёх копий, и переживает потерю 4 дисков против 2</li>
+<li>S3 API понимают DuckDB, Spark, pandas, не нужен Hadoop-клиент</li>
+<li>мелкие JSON ложатся внутрь xl.meta, в HDFS каждый файл - объект в памяти NameNode, миллионы JSON её забивают</li>
+</ul>
+<p>Чем платим</p>
+<ul>
+<li>чтение собирает данные с k дисков, при отказе ещё и считает чётность: у меня 8.2 с против 5.6 с на CSV с одним пустым диском</li>
+<li>восстановление одного диска читает k шардов на каждый блок, при 3 копиях - одну копию</li>
+<li>запись требует k + 1 дисков, при 2 из 4 запись встала (5.2)</li>
+</ul>
+<p>HDFS с тремя копиями выбрал бы, если вычисления идут на тех же узлах (MapReduce/Spark на YARN с локальностью данных), данные горячие и часто перечитываются целиком, а объём небольшой - тогда тройная цена дисков окупается скоростью чтения и простым восстановлением</p>
+
+</body>
+</html>
